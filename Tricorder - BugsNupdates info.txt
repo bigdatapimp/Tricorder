@@ -1,22 +1,24 @@
-Current Version:  v0.6
+Current Version:  v0.7
 
 Updated with current version:
-  BT comms to Phone (companion app updates)
-  IR remote clone
-  General Code Cleanup
-  UI Cleanup / Cosmetics
-  Option to set local compass declination
-  Remote Audio (With Companion App)
-  Seismometer 
-  World Time Zones
+  GPS point save
+  GPS Navigation
+  Save Remote Audio
+  BT Scan
+  Ambient Light (Brightness/Temp)
+  Minor code cleanup
 
 Known Issues:
   Metal detector sensitivity
   EMF detector sensitivity
+  Compass off while driving
+  Menu Layout/order changes
+  BT Scan button lag
 
 Upcoming Additions / Changes:
-  GPS point save
-  GPS WPT Navigation
+  
+  GPS Survey
+  Proximity warning
+  Gesture Control
   LED functions
-  BT Scan
-
+  
