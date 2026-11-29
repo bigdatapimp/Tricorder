@@ -19,6 +19,5 @@ Upcoming Additions / Changes:
   
   GPS Survey
   Proximity warning
-  Gesture Control
   LED functions
   
