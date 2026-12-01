@@ -1,0 +1,23 @@
+Current Version:  v0.7
+
+Updated with current version:
+  Minor code cleanup
+  GPS point save
+  GPS Navigation
+  Save Remote Audio
+  BT Scan
+  Ambient Light (Brightness/Temp)
+  Proximity Sensor
+
+Known Issues:
+  Metal detector sensitivity
+  EMF detector sensitivity
+  Compass off while driving
+  Menu Layout/order changes
+  BT Scan button lag
+
+Upcoming Additions / Changes:
+  
+  GPS Survey
+  Gesture Control
+  LED functions 

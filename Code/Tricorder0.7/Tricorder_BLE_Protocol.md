@@ -39,6 +39,7 @@ two's complement.
 | Waypoints (protocol v15) | `3f5a0010-7c2b-4e6d-a1b3-5d8e9c0f1a20` | 20 bytes |
 | Waypoint command (protocol v15) | `3f5a0011-7c2b-4e6d-a1b3-5d8e9c0f1a20` | up to 20 bytes, **write only** |
 | Light meter (protocol v16) | `3f5a0012-7c2b-4e6d-a1b3-5d8e9c0f1a20` | 20 bytes |
+| Proximity (protocol v17) | `3f5a0013-7c2b-4e6d-a1b3-5d8e9c0f1a20` | 8 bytes |
 
 All of these except Command and Waypoint command support Read and Notify. Command and Waypoint command support Write (with response).
 
@@ -344,6 +345,20 @@ Characteristic `3f5a0011-...`, write only, up to 20 bytes: a code, then:
 Codes 1 to 6 are ignored unless remote control is on at the Tricorder (see below), like every command. A name is converted to capitals and anything but
 capitals, digits and space - _ . / is dropped; at most 8 characters.
 
+### Proximity (8 bytes, protocol v17)
+Characteristic `3f5a0013-...`. Sent 5 times a second while the Proximity screen is open on the Tricorder (screen id 22; UTIL menu, item 4), otherwise every 2 seconds, then all zero (byte 0 = 0: nothing to show).
+The sensor (APDS-9960) sends infrared pulses and measures the reflection, so the reading rises as an object gets closer; it is not a distance in centimetres. The Tricorder measures the empty reading first and reports the rise above it.
+
+| Offset | Type | Field | Notes |
+|---|---|---|---|
+| 0 | uint8 | flags | bit0 sensor found, bit1 live (screen open and readings arriving), bit2 measuring the empty reading, bit3 object detected, bit4 touching, bit5 sound on, bit6 sensor blocked (empty reading very high), bit7 packet holds data (screen open) |
+| 1 | uint8 | sensitivity | 1-5 (proximity gain 1x, 2x, 4x, 8x, 8x; level 5 also uses stronger and more infrared pulses) |
+| 2 | uint8 | reading | latest raw reading, 0-255 |
+| 3 | uint8 | empty reading | measured with nothing in front |
+| 4 | uint8 | signal | reading above the empty reading (smoothed), 0-255 |
+| 5 | uint8 | closeness | 0-100, only while an object is detected |
+| 6 | uint16 | beep interval | milliseconds, 0 when nothing is detected or it is touching (steady tone) |
+
 ### Light meter (20 bytes, protocol v16)
 Characteristic `3f5a0012-...`. Sent 5 times a second while the Light Meter screen is open on the Tricorder (screen id 21; ENV menu, item 4), otherwise every 2 seconds with the last values.
 The sensor (APDS-9960) is only powered while that screen is open. Lux has the Tricorder's calibration factor applied; all multi-byte numbers are little-endian.
@@ -392,7 +407,7 @@ exactly as if the button had been pressed on the device.
 | 3 | REBOOT: `0x54`. Otherwise 0 |
 
 - **GOTO** may open: Navigation (1), Metal Detector (2), EMF Meter (3), Atmospheric (4), dB Meter (5), Spectrum (6),
-  Battery (7), System Info (8), IR Send (11), IR Receive (12), Shot Timer (13), Stopwatch (14), Countdown (15), Seismometer (19), Light Meter (21), and the main menu (0).
+  Battery (7), System Info (8), IR Send (11), IR Receive (12), Shot Timer (13), Stopwatch (14), Countdown (15), Seismometer (19), Light Meter (21), Proximity (22), and the main menu (0).
   Opening IR Send transmits nothing. The Tricorder
   backs out to its main menu and walks to the screen with a few presses; this takes under a second, during which the
   Device flags report *busy*.
@@ -466,7 +481,8 @@ Typical buttons on each screen (what the Tricorder's own buttons do there):
 | | | 18 | Live Audio |
 | | | 19 | Seismometer |
 | | | 20 | BT Scan (COMMS > BT SCAN; the phone cannot open it) |
-| 1 | Light Meter | 21 | Light Meter (ENV item 4) |
+| | | 21 | Light Meter (ENV item 4) |
+| | | 22 | Proximity (UTIL item 4) |
 | | | 255 | anything else |
 
 ## Example packets (for checking what the phone shows)

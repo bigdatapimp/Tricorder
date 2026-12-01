@@ -109,7 +109,8 @@ enum State {
   SEISMOMETER,
   WAYPOINTS,
   BTSCAN,
-  LIGHTMETER
+  LIGHTMETER,
+  PROXMETER
 };
 
 
@@ -383,6 +384,9 @@ void loop() {
       break;
     case LIGHTMETER:
       LightMeter(pressType);
+      break;
+    case PROXMETER:
+      ProxMeter(pressType);
       break;
 
   }

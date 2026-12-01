@@ -154,6 +154,7 @@ bool remoteLocate(int screenId, int* category, int* item) {
     case 5:  *category = 1; *item = 1; return true;   // dB Meter
     case 6:  *category = 1; *item = 2; return true;   // Spectrum
     case 21: *category = 1; *item = 3; return true;   // Light Meter
+    case 22: *category = 3; *item = 3; return true;   // Proximity
     case 13: *category = 3; *item = 0; return true;   // Shot Timer
     case 14: *category = 3; *item = 1; return true;   // Stopwatch
     case 15: *category = 3; *item = 2; return true;   // Countdown

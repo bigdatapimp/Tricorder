@@ -131,17 +131,17 @@ void handleSysMenu(int pressType) {
 // ---- UTIL Submenu ----
 void handleUtilMenu(int pressType) {
   if (menuDirty) {
-    lcoDrawMenu("UTILITY", lcUtilNames, 3, subMenuCursor);
+    lcoDrawMenu("UTILITY", lcUtilNames, 4, subMenuCursor);
     menuDirty = false;
   }
   displayGPSClock();
 
   if (pressType == SHORT_PRESS) {
     if (lastButton == 2) { // Up
-      subMenuCursor = (subMenuCursor - 1 + 3) % 3;
+      subMenuCursor = (subMenuCursor - 1 + 4) % 4;
       menuDirty = true;
     } else if (lastButton == 4) { // Down
-      subMenuCursor = (subMenuCursor + 1) % 3;
+      subMenuCursor = (subMenuCursor + 1) % 4;
       menuDirty = true;
     } else if (lastButton == 1) { // Enter
       tft.fillScreen(BLACK);
@@ -149,6 +149,7 @@ void handleUtilMenu(int pressType) {
         case 0: currentState = SHOTTIMER; break;
         case 1: currentState = STOPWATCH; break;
         case 2: currentState = COUNTDOWNTIMER; break;
+        case 3: currentState = PROXMETER; break;
       }
     }
   } else if (pressType == LONG_PRESS && lastButton == 5) { // Long Left to exit

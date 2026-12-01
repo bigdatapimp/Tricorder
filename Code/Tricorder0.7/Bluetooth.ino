@@ -33,7 +33,7 @@
 #include <ArduinoBLE.h>
 #include <utility/ATT.h>      // ATT.setMaxMtu(): bigger Bluetooth packets for the live audio (needs ArduinoBLE 1.3 or later)
 
-#define BLE_PROTOCOL_VERSION 16
+#define BLE_PROTOCOL_VERSION 17
 #define BLE_DEVICE_NAME      "Tricorder"
 #define BLE_NOTIFY_PERIOD_MS 1000
 
@@ -56,6 +56,7 @@
 #define BLE_WPT_UUID      "3f5a0010-7c2b-4e6d-a1b3-5d8e9c0f1a20"   // the waypoint list, one entry per packet (Waypoints.ino)
 #define BLE_WCM_UUID      "3f5a0011-7c2b-4e6d-a1b3-5d8e9c0f1a20"   // waypoint commands from the phone
 #define BLE_LUX_UUID      "3f5a0012-7c2b-4e6d-a1b3-5d8e9c0f1a20"   // the light meter (LightMeter.ino), protocol v16
+#define BLE_PRX_UUID      "3f5a0013-7c2b-4e6d-a1b3-5d8e9c0f1a20"   // the proximity meter (Proximity.ino), protocol v17
 
 // Pressure. The pressure sent over Bluetooth is the pressure at sea level for where the Tricorder is (atmoSeaLevelHpa() and
 // ATMO_ELEVATION_M in Atmosperic.ino), the same number as the Atmospheric screen's PRESS row, so the phone app agrees with it.
@@ -78,8 +79,9 @@
 #define BLE_WPT_LEN 20       // one waypoint (Waypoints.ino)
 #define BLE_WCM_LEN 20       // the longest waypoint command
 #define BLE_LUX_LEN 20       // the light meter packet (LightMeter.ino)
+#define BLE_PRX_LEN 8        // the proximity meter packet (Proximity.ino)
 #define BLE_CMD_LEN 4                // a command is 4 bytes
-#define BLE_STREAMS 15               // number of characteristics that are sent
+#define BLE_STREAMS 16               // number of characteristics that are sent
 #define BLE_LIVE_PERIOD_MS   200      // Motion / Sound / Spectrum while their screen is open
 #define BLE_IDLE_PERIOD_MS   2000     // ... and otherwise
 
@@ -520,6 +522,7 @@ BLECharacteristic bleIrrChar(BLE_IRR_UUID, BLERead | BLENotify, BLE_IRR_LEN, tru
 BLECharacteristic bleAudChar(BLE_AUD_UUID, BLENotify, BLE_AUD_LEN, false);   // live microphone (MicStream.ino): notify only, 20 to 244 bytes
 BLECharacteristic bleSeiChar(BLE_SEI_UUID, BLERead | BLENotify, BLE_SEI_LEN, true);   // seismometer (Seismometer.ino)
 BLECharacteristic bleWptChar(BLE_WPT_UUID, BLERead | BLENotify, BLE_WPT_LEN, true);   // waypoint list (Waypoints.ino)
+BLECharacteristic blePrxChar(BLE_PRX_UUID, BLERead | BLENotify, BLE_PRX_LEN, true);   // proximity meter (Proximity.ino)
 BLECharacteristic bleLuxChar(BLE_LUX_UUID, BLERead | BLENotify, BLE_LUX_LEN, true);   // light meter (LightMeter.ino)
 BLECharacteristic bleWcmChar(BLE_WCM_UUID, BLEWrite, BLE_WCM_LEN);       // waypoint commands from the phone (Waypoints.ino)
 BLECharacteristic bleCmdChar(BLE_CMD_UUID, BLEWrite, BLE_CMD_LEN);     // the phone writes commands here (Remote.ino)
@@ -556,6 +559,7 @@ uint8_t bleScreenId() {
     case SEISMOMETER:    return 19;
     case BTSCAN:         return 20;
     case LIGHTMETER:     return 21;
+    case PROXMETER:      return 22;
     case REBOOT:         return 10;
     case IRSEND:         return 11;
     case IRRECEIVER:     return 12;
@@ -610,6 +614,7 @@ bool bleBegin() {
   bleService.addCharacteristic(bleWptChar);
   bleService.addCharacteristic(bleWcmChar);
   bleService.addCharacteristic(bleLuxChar);
+  bleService.addCharacteristic(blePrxChar);
   bleService.addCharacteristic(bleCmdChar);
   BLE.addService(bleService);
 
@@ -630,6 +635,7 @@ bool bleBegin() {
   bleSeiChar.writeValue(zero, BLE_SEI_LEN);
   bleWptChar.writeValue(zero, BLE_WPT_LEN);
   bleLuxChar.writeValue(zero, BLE_LUX_LEN);
+  blePrxChar.writeValue(zero, BLE_PRX_LEN);
   bleStarted = true;
   return true;
 }
@@ -843,6 +849,13 @@ void bleSendWaypoints() {
   bleSentCount++;
 }
 
+void bleSendProximity() {
+  uint8_t pkt[BLE_PRX_LEN];
+  pxPacket(pkt);                        // Proximity.ino fills it in
+  blePrxChar.writeValue(pkt, BLE_PRX_LEN);
+  bleSentCount++;
+}
+
 void bleSendLight() {
   uint8_t pkt[BLE_LUX_LEN];
   luxPacket(pkt);                       // LightMeter.ino fills it in
@@ -868,7 +881,7 @@ bool bleSendAudioPacket(const uint8_t* pkt, int len) {
 
 // ---- scheduler: the streams are numbered 0-12 ----
 //   0 Environment  1 Position  2 Device  3 Motion  4 Sound  5 Spectrum  6 Fields  7 Shot  8 List  9 Stopwatch  10 Countdown
-//   11 IR Receive  12 Seismometer  13 Waypoints  14 Light meter
+//   11 IR Receive  12 Seismometer  13 Waypoints  14 Light meter  15 Proximity
 
 // true while the Tricorder screen that feeds this stream is open
 bool bleStreamLive(int i) {
@@ -884,6 +897,7 @@ bool bleStreamLive(int i) {
     case 11: return currentState == IRRECEIVER;
     case 12: return currentState == SEISMOMETER;
     case 14: return currentState == LIGHTMETER;
+    case 15: return currentState == PROXMETER;
     case 13: return currentState == WAYPOINTS || (long)(bleWptWatchUntil - millis()) > 0;   // the Tricorder's list is open, or the phone's
     default: return false;
   }
@@ -911,6 +925,7 @@ void bleSendStream(int i) {
     case 11: bleSendIrRx(); break;
     case 12: bleSendSeismo(); break;
     case 14: bleSendLight(); break;
+    case 15: bleSendProximity(); break;
     case 13: bleSendWaypoints(); break;
   }
 }

@@ -22,7 +22,7 @@ const char* const lcMainNames[5]  = {"GEOLOGICAL", "ENVIRONMENTAL", "COMMUNICATI
 const char* const lcGeoNames[5]   = {"METAL DETECTOR", "EMF METER", "NAVIGATION", "SEISMOMETER", "WAYPOINTS"};
 const char* const lcEnvNames[4]   = {"ATMOSPHERIC", "dB METER", "SPECTRUM", "LIGHT METER"};
 const char* const lcCommsNames[4] = {"BLUETOOTH", "IR SEND", "IR RECEIVE", "BT SCAN"};
-const char* const lcUtilNames[3]  = {"SHOT TIMER", "STOPWATCH", "COUNTDOWN"};
+const char* const lcUtilNames[4]  = {"SHOT TIMER", "STOPWATCH", "COUNTDOWN", "PROXIMITY"};
 const char* const lcSysNames[5]   = {"BATTERY", "SYSTEM INFO", "TIME ZONE", "DECLINATION", "REBOOT"};
 
 // Which menu is showing: its header title, the selected item's name, its place in the list, and whether to highlight it
@@ -34,7 +34,7 @@ bool lcMenuInfo(const char** title, const char** item, int* index, int* count, b
     case GEO_MENU:   *title = "GEO";       *count = 5; *index = subMenuCursor;  break;
     case ENV_MENU:   *title = "ENV";       *count = 4; *index = subMenuCursor;  break;
     case COMMS_MENU: *title = "COMMS";     *count = 4; *index = subMenuCursor;  break;
-    case UTIL_MENU:  *title = "UTIL";      *count = 3; *index = subMenuCursor;  break;
+    case UTIL_MENU:  *title = "UTIL";      *count = 4; *index = subMenuCursor;  break;
     case SYS_MENU:   *title = "SYS";       *count = 5; *index = subMenuCursor;  break;
     case TIMEZONE:   *title = "TIME ZONE"; *count = tzCountForPanel(); *index = tzCursorForPanel(); break;
     case DECLINATION_SETUP: *title = "COMPASS"; *count = 1; *index = 0; break;
