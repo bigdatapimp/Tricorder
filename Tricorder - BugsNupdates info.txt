@@ -4,15 +4,15 @@ Updated with current version:
   Minor code cleanup
   GPS point save
   GPS Navigation
-  Save Remote Audio
-  BT Scan
+  Save Remote Audio - App only
+  BT Scan - Device only
   Ambient Light (Brightness/Temp)
   Proximity Sensor
 
 Known Issues:
   Metal detector sensitivity
   EMF detector sensitivity
-  Compass off while driving
+  Compass off while driving - Driving Calibration still needs testing
   Menu Layout/order changes
   BT Scan button lag
 
