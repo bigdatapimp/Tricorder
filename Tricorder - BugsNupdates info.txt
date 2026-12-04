@@ -8,6 +8,7 @@ Updated with current version:
   BT Scan - Device only
   Ambient Light (Brightness/Temp)
   Proximity Sensor
+  GPS Point to Distance
 
 Known Issues:
   Metal detector sensitivity
@@ -19,5 +20,5 @@ Known Issues:
 Upcoming Additions / Changes:
   
   GPS Survey
-  Gesture Control
-  LED functions 
+  Meshtastic Functionality
+  LED functions (IR/UV/Flashlight)
