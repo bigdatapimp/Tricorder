@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Which folder the Data Log screen may share files from: the app's cache folder "share" (DataLog.kt, LogRecorder.share) -->
+<paths>
+    <cache-path name="shared_logs" path="share/" />
+</paths>
