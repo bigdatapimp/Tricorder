@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Android Studio / Gradle
+.gradle/
+build/
+.idea/
+.kotlin/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+_autosave-*
