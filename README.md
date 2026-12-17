@@ -11,6 +11,7 @@ By: Tony Dillberg
 |---|---|
 | [`firmware/Tricorder/`](firmware/Tricorder) | The current firmware (Arduino sketch). Open `Tricorder.ino` in the Arduino IDE. |
 | [`app/`](app) | The companion Android app (Android Studio project, Kotlin / Jetpack Compose). |
+| [`docs/User_Manual.md`](docs/User_Manual.md) | **User manual**: how to use every screen, the app, calibration and troubleshooting. |
 | [`docs/`](docs) | The Bluetooth protocol between the Tricorder and the app, data-log setup, and screen previews. |
 | [`hardware/pcb/`](hardware/pcb) | KiCad schematic and PCB, Gerbers and BOM. |
 | [`hardware/cad/`](hardware/cad) | 3D models of the parts and the case. |
