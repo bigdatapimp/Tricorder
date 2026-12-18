@@ -6,3 +6,5 @@ Models I did not create:
   - Wio-SX1262 for XIAO, XIAO ESP32S3 v2, I did combine the two into the assembled package. (Seeed Studio)
 
 Tricorder PDB v1 is the power distribution board (XIAO ESP32-S3 carrier), exported from KiCad.
+
+Case/ holds the STL print files for the case: Case Lower, Case Lid, Door Shell and Door Faceplate.
