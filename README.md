@@ -35,6 +35,7 @@ Older versions are also available from the repository's **Tags / Releases** (for
    - Time (TimeLib, by Michael Margolis)
    - Timezone (by Jack Christensen)
    - TinyGPSPlus
+   - Adafruit NeoPixel **1.13.0** (for the LED strip; versions 1.14 and later have a known problem on the Nano 33 BLE)
 3. Open `firmware/Tricorder/Tricorder.ino`. The other `.ino` files in that folder open as tabs and are compiled together.
 4. Upload. The firmware version is set by `FWver` in `Tricorder.ino`.
 
@@ -50,6 +51,10 @@ Older versions are also available from the repository's **Tags / Releases** (for
 | IR send / receive | D3 / D2 |
 | Colour OLED (SSD1331, SPI) | CS D10, DC D9, RST D8 |
 | Mono OLED (SSD1306, I2C 0x3C) | SDA / SCL |
+| LED strip (WS2812B, NeoPixel library 1.13.0) | A2 |
+| UV LED (planned) | D7 |
+
+Full diagram and details: [docs/Pin_Map.md](docs/Pin_Map.md).
 
 ## Building the app
 
