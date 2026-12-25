@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Helvetica, Arial, sans-serif">
+<rect width="1000" height="700" fill="#ffffff"/>
+<rect x="400" y="20" width="200" height="630" rx="14" fill="#0b4f8a"/>
+<rect x="470" y="4" width="60" height="34" rx="5" fill="none" stroke="#10131a" stroke-width="2"/>
+<text x="500" y="58" text-anchor="middle" fill="#fff" font-size="14">USB</text>
+<text x="500" y="336" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">Nano 33</text>
+<text x="500" y="358" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">BLE Sense</text>
+<circle cx="420" cy="70" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="436" y="75" fill="#fff" font-size="13" text-anchor="start">D13</text>
+<line x1="400" y1="70" x2="392" y2="70" stroke="#0b4f8a" stroke-width="2"/>
+<text x="388" y="71" text-anchor="end" fill="#0b4f8a" font-size="15" font-weight="bold">SCK</text>
+<text x="388" y="86" text-anchor="end" fill="#5b6170" font-size="12">Colour OLED clock</text>
+<circle cx="420" cy="108" r="8" fill="#2d6a2d" stroke="#2d6a2d" stroke-width="2"/>
+<text x="436" y="113" fill="#fff" font-size="13" text-anchor="start">3V3</text>
+<line x1="400" y1="108" x2="392" y2="108" stroke="#2d6a2d" stroke-width="2"/>
+<text x="388" y="109" text-anchor="end" fill="#2d6a2d" font-size="15" font-weight="bold">3.3 V out</text>
+<text x="388" y="124" text-anchor="end" fill="#5b6170" font-size="12">Logic supply</text>
+<circle cx="420" cy="146" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="436" y="151" fill="#fff" font-size="13" text-anchor="start">AREF</text>
+<line x1="400" y1="146" x2="392" y2="146" stroke="#8a8f99" stroke-width="2"/>
+<circle cx="420" cy="184" r="8" fill="#8a5300" stroke="#8a5300" stroke-width="2"/>
+<text x="436" y="189" fill="#fff" font-size="13" text-anchor="start">A0</text>
+<line x1="400" y1="184" x2="392" y2="184" stroke="#8a5300" stroke-width="2"/>
+<text x="388" y="185" text-anchor="end" fill="#8a5300" font-size="15" font-weight="bold">Battery sense</text>
+<text x="388" y="200" text-anchor="end" fill="#5b6170" font-size="12">10k/10k divider</text>
+<circle cx="420" cy="222" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="436" y="227" fill="#fff" font-size="13" text-anchor="start">A1</text>
+<line x1="400" y1="222" x2="392" y2="222" stroke="#8a8f99" stroke-width="2"/>
+<circle cx="420" cy="260" r="8" fill="#8b2fc9" stroke="#8b2fc9" stroke-width="2"/>
+<text x="436" y="265" fill="#fff" font-size="13" text-anchor="start">A2</text>
+<line x1="400" y1="260" x2="392" y2="260" stroke="#8b2fc9" stroke-width="2"/>
+<text x="388" y="261" text-anchor="end" fill="#8b2fc9" font-size="15" font-weight="bold">LED strip</text>
+<text x="388" y="276" text-anchor="end" fill="#5b6170" font-size="12">WS2812B data, 220 Ω</text>
+<circle cx="420" cy="298" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="436" y="303" fill="#fff" font-size="13" text-anchor="start">A3</text>
+<line x1="400" y1="298" x2="392" y2="298" stroke="#8a8f99" stroke-width="2"/>
+<circle cx="420" cy="336" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="436" y="341" fill="#fff" font-size="13" text-anchor="start">A4</text>
+<line x1="400" y1="336" x2="392" y2="336" stroke="#0b4f8a" stroke-width="2"/>
+<text x="388" y="337" text-anchor="end" fill="#0b4f8a" font-size="15" font-weight="bold">SDA</text>
+<text x="388" y="352" text-anchor="end" fill="#5b6170" font-size="12">Mono OLED data</text>
+<circle cx="420" cy="374" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="436" y="379" fill="#fff" font-size="13" text-anchor="start">A5</text>
+<line x1="400" y1="374" x2="392" y2="374" stroke="#0b4f8a" stroke-width="2"/>
+<text x="388" y="375" text-anchor="end" fill="#0b4f8a" font-size="15" font-weight="bold">SCL</text>
+<text x="388" y="390" text-anchor="end" fill="#5b6170" font-size="12">Mono OLED clock</text>
+<circle cx="420" cy="412" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="436" y="417" fill="#fff" font-size="13" text-anchor="start">A6</text>
+<line x1="400" y1="412" x2="392" y2="412" stroke="#8a8f99" stroke-width="2"/>
+<circle cx="420" cy="450" r="8" fill="#8a5300" stroke="#8a5300" stroke-width="2"/>
+<text x="436" y="455" fill="#fff" font-size="13" text-anchor="start">A7</text>
+<line x1="400" y1="450" x2="392" y2="450" stroke="#8a5300" stroke-width="2"/>
+<text x="388" y="451" text-anchor="end" fill="#8a5300" font-size="15" font-weight="bold">Buttons</text>
+<text x="388" y="466" text-anchor="end" fill="#5b6170" font-size="12">Resistor ladder</text>
+<circle cx="420" cy="488" r="8" fill="#2d6a2d" stroke="#2d6a2d" stroke-width="2"/>
+<text x="436" y="493" fill="#fff" font-size="13" text-anchor="start">+5V</text>
+<line x1="400" y1="488" x2="392" y2="488" stroke="#2d6a2d" stroke-width="2"/>
+<text x="388" y="489" text-anchor="end" fill="#2d6a2d" font-size="15" font-weight="bold">VUSB</text>
+<text x="388" y="504" text-anchor="end" fill="#5b6170" font-size="12">USB only</text>
+<circle cx="420" cy="526" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="436" y="531" fill="#fff" font-size="13" text-anchor="start">RST</text>
+<line x1="400" y1="526" x2="392" y2="526" stroke="#8a8f99" stroke-width="2"/>
+<text x="388" y="527" text-anchor="end" fill="#8a8f99" font-size="15" font-weight="bold">Reset</text>
+<circle cx="420" cy="564" r="8" fill="#2d6a2d" stroke="#2d6a2d" stroke-width="2"/>
+<text x="436" y="569" fill="#fff" font-size="13" text-anchor="start">GND</text>
+<line x1="400" y1="564" x2="392" y2="564" stroke="#2d6a2d" stroke-width="2"/>
+<text x="388" y="565" text-anchor="end" fill="#2d6a2d" font-size="15" font-weight="bold">Ground</text>
+<circle cx="420" cy="602" r="8" fill="#2d6a2d" stroke="#2d6a2d" stroke-width="2"/>
+<text x="436" y="607" fill="#fff" font-size="13" text-anchor="start">VIN</text>
+<line x1="400" y1="602" x2="392" y2="602" stroke="#2d6a2d" stroke-width="2"/>
+<text x="388" y="603" text-anchor="end" fill="#2d6a2d" font-size="15" font-weight="bold">Battery in</text>
+<text x="388" y="618" text-anchor="end" fill="#5b6170" font-size="12">From BAT_SW</text>
+<circle cx="580" cy="70" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="564" y="75" fill="#fff" font-size="13" text-anchor="end">D12</text>
+<line x1="600" y1="70" x2="608" y2="70" stroke="#8a8f99" stroke-width="2"/>
+<text x="612" y="71" text-anchor="start" fill="#8a8f99" font-size="15" font-weight="bold">MISO</text>
+<circle cx="580" cy="108" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="564" y="113" fill="#fff" font-size="13" text-anchor="end">D11</text>
+<line x1="600" y1="108" x2="608" y2="108" stroke="#0b4f8a" stroke-width="2"/>
+<text x="612" y="109" text-anchor="start" fill="#0b4f8a" font-size="15" font-weight="bold">MOSI</text>
+<text x="612" y="124" text-anchor="start" fill="#5b6170" font-size="12">Colour OLED data</text>
+<circle cx="580" cy="146" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="564" y="151" fill="#fff" font-size="13" text-anchor="end">D10</text>
+<line x1="600" y1="146" x2="608" y2="146" stroke="#0b4f8a" stroke-width="2"/>
+<text x="612" y="147" text-anchor="start" fill="#0b4f8a" font-size="15" font-weight="bold">CS</text>
+<text x="612" y="162" text-anchor="start" fill="#5b6170" font-size="12">Colour OLED</text>
+<circle cx="580" cy="184" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="564" y="189" fill="#fff" font-size="13" text-anchor="end">D9</text>
+<line x1="600" y1="184" x2="608" y2="184" stroke="#0b4f8a" stroke-width="2"/>
+<text x="612" y="185" text-anchor="start" fill="#0b4f8a" font-size="15" font-weight="bold">DC</text>
+<text x="612" y="200" text-anchor="start" fill="#5b6170" font-size="12">Colour OLED</text>
+<circle cx="580" cy="222" r="8" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="564" y="227" fill="#fff" font-size="13" text-anchor="end">D8</text>
+<line x1="600" y1="222" x2="608" y2="222" stroke="#0b4f8a" stroke-width="2"/>
+<text x="612" y="223" text-anchor="start" fill="#0b4f8a" font-size="15" font-weight="bold">RST</text>
+<text x="612" y="238" text-anchor="start" fill="#5b6170" font-size="12">Colour OLED</text>
+<circle cx="580" cy="260" r="8" fill="none" stroke="#8b2fc9" stroke-width="2"/>
+<text x="564" y="265" fill="#fff" font-size="13" text-anchor="end">D7</text>
+<line x1="600" y1="260" x2="608" y2="260" stroke="#8b2fc9" stroke-width="2"/>
+<text x="612" y="261" text-anchor="start" fill="#8b2fc9" font-size="15" font-weight="bold">UV LED</text>
+<text x="612" y="276" text-anchor="start" fill="#5b6170" font-size="12">planned, 22 Ω</text>
+<circle cx="580" cy="298" r="8" fill="#8a5300" stroke="#8a5300" stroke-width="2"/>
+<text x="564" y="303" fill="#fff" font-size="13" text-anchor="end">D6</text>
+<line x1="600" y1="298" x2="608" y2="298" stroke="#8a5300" stroke-width="2"/>
+<text x="612" y="299" text-anchor="start" fill="#8a5300" font-size="15" font-weight="bold">Beeper</text>
+<circle cx="580" cy="336" r="8" fill="#c1121f" stroke="#c1121f" stroke-width="2"/>
+<text x="564" y="341" fill="#fff" font-size="13" text-anchor="end">D5</text>
+<line x1="600" y1="336" x2="608" y2="336" stroke="#c1121f" stroke-width="2"/>
+<text x="612" y="337" text-anchor="start" fill="#c1121f" font-size="15" font-weight="bold">Mesh RX</text>
+<text x="612" y="352" text-anchor="start" fill="#5b6170" font-size="12">from node TX</text>
+<circle cx="580" cy="374" r="8" fill="#c1121f" stroke="#c1121f" stroke-width="2"/>
+<text x="564" y="379" fill="#fff" font-size="13" text-anchor="end">D4</text>
+<line x1="600" y1="374" x2="608" y2="374" stroke="#c1121f" stroke-width="2"/>
+<text x="612" y="375" text-anchor="start" fill="#c1121f" font-size="15" font-weight="bold">Mesh TX</text>
+<text x="612" y="390" text-anchor="start" fill="#5b6170" font-size="12">to node RX</text>
+<circle cx="580" cy="412" r="8" fill="#8a5300" stroke="#8a5300" stroke-width="2"/>
+<text x="564" y="417" fill="#fff" font-size="13" text-anchor="end">D3</text>
+<line x1="600" y1="412" x2="608" y2="412" stroke="#8a5300" stroke-width="2"/>
+<text x="612" y="413" text-anchor="start" fill="#8a5300" font-size="15" font-weight="bold">IR send</text>
+<text x="612" y="428" text-anchor="start" fill="#5b6170" font-size="12">IR LED</text>
+<circle cx="580" cy="450" r="8" fill="#8a5300" stroke="#8a5300" stroke-width="2"/>
+<text x="564" y="455" fill="#fff" font-size="13" text-anchor="end">D2</text>
+<line x1="600" y1="450" x2="608" y2="450" stroke="#8a5300" stroke-width="2"/>
+<text x="612" y="451" text-anchor="start" fill="#8a5300" font-size="15" font-weight="bold">IR receive</text>
+<text x="612" y="466" text-anchor="start" fill="#5b6170" font-size="12">IR receiver</text>
+<circle cx="580" cy="488" r="8" fill="#2d6a2d" stroke="#2d6a2d" stroke-width="2"/>
+<text x="564" y="493" fill="#fff" font-size="13" text-anchor="end">GND</text>
+<line x1="600" y1="488" x2="608" y2="488" stroke="#2d6a2d" stroke-width="2"/>
+<text x="612" y="489" text-anchor="start" fill="#2d6a2d" font-size="15" font-weight="bold">Ground</text>
+<circle cx="580" cy="526" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+<text x="564" y="531" fill="#fff" font-size="13" text-anchor="end">RST</text>
+<line x1="600" y1="526" x2="608" y2="526" stroke="#8a8f99" stroke-width="2"/>
+<text x="612" y="527" text-anchor="start" fill="#8a8f99" font-size="15" font-weight="bold">Reset</text>
+<circle cx="580" cy="564" r="8" fill="#c1121f" stroke="#c1121f" stroke-width="2"/>
+<text x="564" y="569" fill="#fff" font-size="13" text-anchor="end">D0</text>
+<line x1="600" y1="564" x2="608" y2="564" stroke="#c1121f" stroke-width="2"/>
+<text x="612" y="565" text-anchor="start" fill="#c1121f" font-size="15" font-weight="bold">GPS RX</text>
+<text x="612" y="580" text-anchor="start" fill="#5b6170" font-size="12">from GPS TX</text>
+<circle cx="580" cy="602" r="8" fill="#c1121f" stroke="#c1121f" stroke-width="2"/>
+<text x="564" y="607" fill="#fff" font-size="13" text-anchor="end">D1</text>
+<line x1="600" y1="602" x2="608" y2="602" stroke="#c1121f" stroke-width="2"/>
+<text x="612" y="603" text-anchor="start" fill="#c1121f" font-size="15" font-weight="bold">GPS TX</text>
+<text x="612" y="618" text-anchor="start" fill="#5b6170" font-size="12">to GPS RX</text>
+<rect x="40" y="676" width="12" height="12" rx="3" fill="#0b4f8a"/><text x="58" y="687" font-size="13" fill="#10131a">Displays</text>
+<rect x="139.6" y="676" width="12" height="12" rx="3" fill="#c1121f"/><text x="157.6" y="687" font-size="13" fill="#10131a">GPS and mesh serial</text>
+<rect x="318.4" y="676" width="12" height="12" rx="3" fill="#8a5300"/><text x="336.4" y="687" font-size="13" fill="#10131a">Buttons, IR, beeper, battery</text>
+<rect x="562.0" y="676" width="12" height="12" rx="3" fill="#8b2fc9"/><text x="580.0" y="687" font-size="13" fill="#10131a">LEDs (hollow = planned)</text>
+<rect x="769.6" y="676" width="12" height="12" rx="3" fill="#2d6a2d"/><text x="787.6" y="687" font-size="13" fill="#10131a">Power</text>
+<rect x="847.6" y="676" width="12" height="12" rx="3" fill="#8a8f99"/><text x="865.6" y="687" font-size="13" fill="#10131a">Free</text>
+</svg>
